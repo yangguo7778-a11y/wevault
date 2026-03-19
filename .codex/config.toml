@@ -1,0 +1,41 @@
+# WeVault 项目级 Codex 配置
+# 说明：
+# - 这是仓库级配置，会覆盖或补充 ~/.codex/config.toml 中的个人默认设置
+# - 项目根目录默认由 .git 判定
+# - 后续如果要接 MCP、子代理、多 agent，可继续在这里扩展
+
+project_root_markers = [".git"]
+
+[model]
+# 你也可以改成团队统一使用的模型
+default = "gpt-5.4"
+
+[agents]
+max_threads = 4
+max_depth = 1
+
+[history]
+# 保守一点，减少上下文膨胀；真正长期记忆依赖 AGENTS.md / docs / Git
+auto_compact = true
+
+[skills]
+# 后续如果你把 skills 做起来，可以保持开启
+enabled = true
+
+[workspace]
+# 项目级约束偏向安全、稳妥
+write_scope = "project"
+
+[instructions]
+# 这里放简短持久约束；长说明仍然写 AGENTS.md
+summary = """
+本项目是 WeVault。
+强制使用 LangChain 1.x 与 LangGraph 1.x。
+新代码中：
+1. 标准 Agent 使用 langchain.agents.create_agent
+2. 复杂流程使用 LangGraph Graph API 或 Functional API
+3. 不使用 LLMChain、ConversationChain 等 classic 风格组件
+4. 路由层不直接写复杂业务逻辑
+5. 所有配置来自 .env
+6. 小步修改，避免无关重构
+"""

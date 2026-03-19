@@ -1,0 +1,1 @@
+"""WeVault application package."""
